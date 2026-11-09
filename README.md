@@ -1,5 +1,7 @@
 # DocMind
 
+[![CI](https://github.com/Skander-Bardaoui/docmind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Skander-Bardaoui/docmind/actions/workflows/ci.yml)
+
 Assistant RAG sur vos propres documents (PDF, TXT, MD, DOCX, PPTX) : import, questions en
 langage naturel, réponses citées (fichier, page, extrait) ou « Je ne sais pas ».
 
