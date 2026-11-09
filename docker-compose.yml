@@ -1,0 +1,96 @@
+name: docmind
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: docmind-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-docmind}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-docmind}"
+      POSTGRES_DB: "${POSTGRES_DB:-docmind}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: docmind-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: "${VITE_API_URL:-http://localhost:8000}"
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+
+  backend:
+    build:
+      context: ./backend
+    container_name: docmind-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "${DATABASE_URL:-postgresql+asyncpg://docmind:docmind@db:5432/docmind}"
+      EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER:-local}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-intfloat/multilingual-e5-base}"
+      EMBEDDING_DIM: "${EMBEDDING_DIM:-768}"
+      EMBEDDING_BATCH_SIZE: "${EMBEDDING_BATCH_SIZE:-32}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-groq}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      GROQ_MODEL: "${GROQ_MODEL:-openai/gpt-oss-120b}"
+      GROQ_TIMEOUT_SECONDS: "${GROQ_TIMEOUT_SECONDS:-30}"
+      GROQ_MAX_RETRIES: "${GROQ_MAX_RETRIES:-4}"
+      CHUNK_SIZE: "${CHUNK_SIZE:-800}"
+      CHUNK_OVERLAP: "${CHUNK_OVERLAP:-120}"
+      SIMILARITY_THRESHOLD: "${SIMILARITY_THRESHOLD:-0.7}"
+      HYBRID_SEARCH_ENABLED: "${HYBRID_SEARCH_ENABLED:-true}"
+      HYBRID_CANDIDATE_LIMIT: "${HYBRID_CANDIDATE_LIMIT:-20}"
+      RRF_K: "${RRF_K:-60}"
+      RERANK_ENABLED: "${RERANK_ENABLED:-true}"
+      RERANK_MODEL: "${RERANK_MODEL:-BAAI/bge-reranker-v2-m3}"
+      RERANK_CANDIDATES: "${RERANK_CANDIDATES:-20}"
+      RERANK_BATCH_SIZE: "${RERANK_BATCH_SIZE:-16}"
+      JWT_SECRET: "${JWT_SECRET:-change-me}"
+      JWT_ALGORITHM: "${JWT_ALGORITHM:-HS256}"
+      ACCESS_TOKEN_EXPIRE_MINUTES: "${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}"
+      AUTH_RATE_LIMIT_PER_MINUTE: "${AUTH_RATE_LIMIT_PER_MINUTE:-20}"
+      CHAT_RATE_LIMIT_PER_MINUTE: "${CHAT_RATE_LIMIT_PER_MINUTE:-30}"
+      UPLOAD_DIR: "${UPLOAD_DIR:-./uploads}"
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB:-20}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:5173}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      PYTHONPATH: "/app"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./evaluation:/evaluation
+      - ./scripts:/scripts:ro
+      - hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  db_data:
+  hf_cache:
+  frontend_node_modules:

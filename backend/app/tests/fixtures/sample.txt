@@ -1,0 +1,19 @@
+DocMind est un assistant RAG qui répond uniquement à partir des documents importés.
+
+Le système découpe chaque document en passages, calcule un vecteur pour chacun et
+les stocke dans PostgreSQL avec l'extension pgvector. Lorsqu'une question est posée,
+les passages les plus proches sont retrouvés, puis un modèle de langage rédige une
+réponse en citant le fichier et la page d'origine.
+
+Si aucun passage pertinent n'est trouvé, l'assistant répond simplement « Je ne sais
+pas » au lieu d'inventer une réponse. Cette règle est essentielle pour la fiabilité
+du système : une réponse non sourcée est considérée comme une erreur.
+
+Les embeddings sont calculés localement avec un modèle multilingue, ce qui permet de
+traiter des documents en français sans envoyer leur contenu à un service externe.
+Seule la génération de la réponse finale utilise l'API Groq, à partir des extraits
+sélectionnés.
+
+Le découpage utilise une taille cible de huit cents caractères avec un chevauchement
+de cent vingt caractères. Le chevauchement évite de perdre une information lorsqu'une
+phrase importante se trouve à la frontière entre deux passages.

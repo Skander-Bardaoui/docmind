@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "description": "Jeu d'évaluation DocMind : 16 questions couvertes par le corpus et 6 questions hors sujet.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "Combien de jours de télétravail par semaine le rythme standard prévoit-il ?",
+      "expected_answer": "Trois jours par semaine, dont au moins deux jours consécutifs.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "politique_teletravail_2024.md",
+          "page": 1,
+          "evidence": "trois jours par semaine"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "Quel est le plafond mensuel du forfait mobilités durables ?",
+      "expected_answer": "50 euros par mois et par collaborateur.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "politique_teletravail_2024.md",
+          "page": 1,
+          "evidence": "plafonné à 50 euros par mois"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "Quel préavis faut-il respecter pour modifier son rythme de télétravail ?",
+      "expected_answer": "Un mois.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "politique_teletravail_2024.md",
+          "page": 1,
+          "evidence": "préavis d'un mois"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Quel équipement l'entreprise fournit-elle pour le télétravail ?",
+      "expected_answer": "Un ordinateur portable, un écran externe et un casque audio ; une chaise ergonomique sur demande.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "politique_teletravail_2024.md",
+          "page": 1,
+          "evidence": "ordinateur portable, un écran externe et un casque audio"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Combien de jours ouvrables de congés payés par an ?",
+      "expected_answer": "25 jours ouvrables par an.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "guide_conges_2024.md",
+          "page": 1,
+          "evidence": "25 jours ouvrables de congés payés par an"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "Dans quelle limite et jusqu'à quand les congés non pris peuvent-ils être reportés ?",
+      "expected_answer": "Dans la limite de 5 jours ouvrables, jusqu'au 31 mars de l'année suivante.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "guide_conges_2024.md",
+          "page": 1,
+          "evidence": "limite de 5 jours ouvrables, jusqu'au 31 mars"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "Quel délai et quelle validation s'appliquent aux demandes de congés ?",
+      "expected_answer": "Elles doivent être déposées au moins deux semaines avant le départ et validées par le manager.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "guide_conges_2024.md",
+          "page": 1,
+          "evidence": "au moins deux semaines avant le départ et validées par le manager"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "Sous quel délai le justificatif médical doit-il être transmis au service RH ?",
+      "expected_answer": "Dans les 48 heures.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "guide_conges_2024.md",
+          "page": 1,
+          "evidence": "dans les 48 heures"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "Quelles applications imposent l'authentification multifacteur ?",
+      "expected_answer": "La messagerie, le VPN et tous les outils SaaS contenant des données clients.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "charte_securite_informatique.md",
+          "page": 1,
+          "evidence": "obligatoire pour la messagerie, le VPN et tous les outils SaaS"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Quelle est la longueur minimale d'un mot de passe ?",
+      "expected_answer": "14 caractères.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "charte_securite_informatique.md",
+          "page": 1,
+          "evidence": "au moins 14 caractères"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Sous quel délai un incident de sécurité doit-il être signalé ?",
+      "expected_answer": "Dans les 24 heures.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "charte_securite_informatique.md",
+          "page": 1,
+          "evidence": "dans les 24 heures"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "Après combien de temps d'inactivité l'écran se verrouille-t-il automatiquement ?",
+      "expected_answer": "Après 5 minutes d'inactivité.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "charte_securite_informatique.md",
+          "page": 1,
+          "evidence": "après 5 minutes d'inactivité"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Quel est le plafond de remboursement par repas ?",
+      "expected_answer": "25 euros par repas.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "notes_de_frais_2024.md",
+          "page": 1,
+          "evidence": "25 euros par repas"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "Quel est le plafond d'hébergement par nuit à Paris ?",
+      "expected_answer": "180 euros par nuit.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "notes_de_frais_2024.md",
+          "page": 1,
+          "evidence": "180 euros par nuit à Paris"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "Quelle part de la complémentaire santé l'entreprise prend-elle en charge ?",
+      "expected_answer": "60 % de la cotisation mensuelle ; le salarié finance les 40 % restants.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "avantages_sociaux_2024.md",
+          "page": 1,
+          "evidence": "prend en charge 60 % de la cotisation mensuelle"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "Quelle est la valeur quotidienne des tickets restaurant et la part prise en charge par l'employeur ?",
+      "expected_answer": "10 euros par jour travaillé, dont 60 % financés par l'employeur.",
+      "type": "dans_les_docs",
+      "sources": [
+        {
+          "document": "avantages_sociaux_2024.md",
+          "page": 1,
+          "evidence": "10 euros par jour travaillé"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "Quelle est la capitale de l'Australie ?",
+      "expected_answer": "Je ne sais pas d'après les documents fournis.",
+      "type": "hors_sujet",
+      "sources": []
+    },
+    {
+      "id": "q18",
+      "question": "Quelle est la recette de la tarte tatin ?",
+      "expected_answer": "Je ne sais pas d'après les documents fournis.",
+      "type": "hors_sujet",
+      "sources": []
+    },
+    {
+      "id": "q19",
+      "question": "Quel est le budget marketing prévu pour 2025 ?",
+      "expected_answer": "Je ne sais pas d'après les documents fournis.",
+      "type": "hors_sujet",
+      "sources": []
+    },
+    {
+      "id": "q20",
+      "question": "Quel numéro de téléphone faut-il appeler pour joindre le support informatique ?",
+      "expected_answer": "Je ne sais pas d'après les documents fournis.",
+      "type": "hors_sujet",
+      "sources": []
+    },
+    {
+      "id": "q21",
+      "question": "Les animaux de compagnie sont-ils autorisés au bureau ?",
+      "expected_answer": "Je ne sais pas d'après les documents fournis.",
+      "type": "hors_sujet",
+      "sources": []
+    },
+    {
+      "id": "q22",
+      "question": "Combien de jours de congés les stagiaires ont-ils ?",
+      "expected_answer": "Je ne sais pas d'après les documents fournis.",
+      "type": "hors_sujet",
+      "sources": []
+    }
+  ]
+}

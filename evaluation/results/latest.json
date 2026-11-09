@@ -1,0 +1,5316 @@
+{
+  "generated_at": "2026-11-09T08:17:11.727006+00:00",
+  "dataset": "/evaluation/dataset.json",
+  "corpus": "/evaluation/corpus",
+  "generator_model": "openai/gpt-oss-20b",
+  "judge_model": "qwen/qwen3.8-27b",
+  "call_delay_seconds": 1.5,
+  "latency_scope": "retrieval_and_generation_no_backoff",
+  "keep_data": false,
+  "evaluation_user_id": null,
+  "questions_total": 22,
+  "configs": [
+    {
+      "name": "avant",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "k": 6,
+      "threshold": 0.7,
+      "embedding_model": "intfloat/multilingual-e5-base",
+      "hybrid_search": false,
+      "rerank": false
+    },
+    {
+      "name": "hybride",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "k": 6,
+      "threshold": 0.7,
+      "embedding_model": "intfloat/multilingual-e5-base",
+      "hybrid_search": true,
+      "rerank": false
+    },
+    {
+      "name": "hybride_rerank",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "k": 6,
+      "threshold": 0.7,
+      "embedding_model": "intfloat/multilingual-e5-base",
+      "hybrid_search": true,
+      "rerank": true
+    }
+  ],
+  "results": [
+    {
+      "config": {
+        "name": "avant",
+        "chunk_size": 800,
+        "chunk_overlap": 120,
+        "k": 6,
+        "threshold": 0.7,
+        "embedding_model": "intfloat/multilingual-e5-base",
+        "hybrid_search": false,
+        "rerank": false
+      },
+      "index": {
+        "documents": 5,
+        "chunks": 11
+      },
+      "summary": {
+        "config": "avant",
+        "embedding_model": "intfloat/multilingual-e5-base",
+        "generator_model": "openai/gpt-oss-20b",
+        "judge_model": "qwen/qwen3.8-27b",
+        "questions": 22,
+        "questions_dans_les_docs": 16,
+        "questions_hors_sujet": 6,
+        "documents": 5,
+        "chunks": 11,
+        "recall_at_1": 0.9375,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "faithfulness_mean": 4.938,
+        "faithfulness_judged": 16,
+        "relevance_mean": 4.875,
+        "relevance_judged": 16,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "latency_mean_ms": 1908.864,
+        "latency_p95_ms": 3142.2,
+        "generation_tokens_total": 26185,
+        "generation_tokens_mean": 1190.227,
+        "judge_tokens_total": 21661,
+        "judge_calls": 16,
+        "judge_errors": 0
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "type": "dans_les_docs",
+          "question": "Combien de jours de télétravail par semaine le rythme standard prévoit-il ?",
+          "expected_answer": "Trois jours par semaine, dont au moins deux jours consécutifs.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "trois jours par semaine"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8765,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8574,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8223,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8161,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7987,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7932,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le rythme standard prévoit **trois jours de télétravail par semaine** [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8765
+            }
+          ],
+          "judge": {
+            "faithfulness": 4,
+            "relevance": 4,
+            "justification": "La réponse est fidèle aux extraits concernant le nombre de jours, mais elle omet la précision importante sur les jours consécutifs présente dans la réponse attendue et l'extrait [1]."
+          },
+          "judge_error": null,
+          "latency_ms": 820.9,
+          "generation_tokens": {
+            "prompt_tokens": 1041,
+            "completion_tokens": 85,
+            "total_tokens": 1126
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1305,
+            "completion_tokens": 66,
+            "total_tokens": 1371
+          }
+        },
+        {
+          "id": "q02",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond mensuel du forfait mobilités durables ?",
+          "expected_answer": "50 euros par mois et par collaborateur.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "plafonné à 50 euros par mois"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8727,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.824,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8175,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8133,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8131,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8057,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond mensuel du forfait mobilités durables est de **50 € par mois et par collaborateur** [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8727
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui mentionne explicitement le plafond de 50 euros par mois et par collaborateur."
+          },
+          "judge_error": null,
+          "latency_ms": 1464.9,
+          "generation_tokens": {
+            "prompt_tokens": 1008,
+            "completion_tokens": 203,
+            "total_tokens": 1211
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1278,
+            "completion_tokens": 58,
+            "total_tokens": 1336
+          }
+        },
+        {
+          "id": "q03",
+          "type": "dans_les_docs",
+          "question": "Quel préavis faut-il respecter pour modifier son rythme de télétravail ?",
+          "expected_answer": "Un mois.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "préavis d'un mois"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8793,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8471,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8204,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8122,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8048,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7999,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Un préavis d’un mois. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8793
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule qu'un préavis d'un mois est requis pour modifier le rythme de télétravail."
+          },
+          "judge_error": null,
+          "latency_ms": 1741.1,
+          "generation_tokens": {
+            "prompt_tokens": 1002,
+            "completion_tokens": 372,
+            "total_tokens": 1374
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1242,
+            "completion_tokens": 60,
+            "total_tokens": 1302
+          }
+        },
+        {
+          "id": "q04",
+          "type": "dans_les_docs",
+          "question": "Quel équipement l'entreprise fournit-elle pour le télétravail ?",
+          "expected_answer": "Un ordinateur portable, un écran externe et un casque audio ; une chaise ergonomique sur demande.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "ordinateur portable, un écran externe et un casque audio"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8567,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8149,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8099,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7835,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7817,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L’entreprise fournit :  \n- un ordinateur portable,  \n- un écran externe,  \n- un casque audio,  \n- une chaise ergonomique sur demande après validation par le service santé au travail. [1][2]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8567
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8149
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse reprend exactement les éléments listés dans l'extrait [1] (ordinateur portable, écran externe, casque audio, chaise ergonomique sur demande avec validation) sans ajouter d'informations non soutenues. Elle répond directement et complètement à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 1596.9,
+          "generation_tokens": {
+            "prompt_tokens": 1053,
+            "completion_tokens": 276,
+            "total_tokens": 1329
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1362,
+            "completion_tokens": 85,
+            "total_tokens": 1447
+          }
+        },
+        {
+          "id": "q05",
+          "type": "dans_les_docs",
+          "question": "Combien de jours ouvrables de congés payés par an ?",
+          "expected_answer": "25 jours ouvrables par an.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "25 jours ouvrables de congés payés par an"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8815,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8169,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8163,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.815,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.81,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8059,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "25 jours ouvrables de congés payés par an [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8815
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement 25 jours ouvrables."
+          },
+          "judge_error": null,
+          "latency_ms": 1690.9,
+          "generation_tokens": {
+            "prompt_tokens": 1105,
+            "completion_tokens": 102,
+            "total_tokens": 1207
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1375,
+            "completion_tokens": 55,
+            "total_tokens": 1430
+          }
+        },
+        {
+          "id": "q06",
+          "type": "dans_les_docs",
+          "question": "Dans quelle limite et jusqu'à quand les congés non pris peuvent-ils être reportés ?",
+          "expected_answer": "Dans la limite de 5 jours ouvrables, jusqu'au 31 mars de l'année suivante.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "limite de 5 jours ouvrables, jusqu'au 31 mars"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8526,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8239,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8199,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.818,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8158,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8115,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les jours non pris peuvent être reportés dans la limite de 5 jours ouvrables, jusqu’au 31 mars de l’année suivante. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8526
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et entièrement soutenue par l'extrait [1] qui mentionne explicitement la limite de 5 jours ouvrables et la date du 31 mars."
+          },
+          "judge_error": null,
+          "latency_ms": 1508.3,
+          "generation_tokens": {
+            "prompt_tokens": 1042,
+            "completion_tokens": 186,
+            "total_tokens": 1228
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1341,
+            "completion_tokens": 61,
+            "total_tokens": 1402
+          }
+        },
+        {
+          "id": "q07",
+          "type": "dans_les_docs",
+          "question": "Quel délai et quelle validation s'appliquent aux demandes de congés ?",
+          "expected_answer": "Elles doivent être déposées au moins deux semaines avant le départ et validées par le manager.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "au moins deux semaines avant le départ et validées par le manager"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.852,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8392,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8277,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8237,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8235,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8153,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les demandes de congés doivent être déposées au moins deux semaines avant le départ et validées par le manager. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.852
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse reproduit exactement l'information contenue dans l'extrait [1] concernant le délai de deux semaines et la validation par le manager, répondant ainsi parfaitement à la question."
+          },
+          "judge_error": null,
+          "latency_ms": 1553.9,
+          "generation_tokens": {
+            "prompt_tokens": 1014,
+            "completion_tokens": 157,
+            "total_tokens": 1171
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1297,
+            "completion_tokens": 59,
+            "total_tokens": 1356
+          }
+        },
+        {
+          "id": "q08",
+          "type": "dans_les_docs",
+          "question": "Sous quel délai le justificatif médical doit-il être transmis au service RH ?",
+          "expected_answer": "Dans les 48 heures.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "dans les 48 heures"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8939,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8599,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8464,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8183,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8182,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8145,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Dans les 48 heures [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8939
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que le justificatif doit être transmis dans les 48 heures."
+          },
+          "judge_error": null,
+          "latency_ms": 1308.9,
+          "generation_tokens": {
+            "prompt_tokens": 934,
+            "completion_tokens": 149,
+            "total_tokens": 1083
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1182,
+            "completion_tokens": 56,
+            "total_tokens": 1238
+          }
+        },
+        {
+          "id": "q09",
+          "type": "dans_les_docs",
+          "question": "Quelles applications imposent l'authentification multifacteur ?",
+          "expected_answer": "La messagerie, le VPN et tous les outils SaaS contenant des données clients.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "obligatoire pour la messagerie, le VPN et tous les outils SaaS"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8586,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7721,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7628,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7624,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7613,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7612,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les applications qui requièrent l’authentification multifacteur sont : la messagerie, le VPN et tous les outils SaaS contenant des données clients. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8586
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et entièrement soutenue par l'extrait [1] qui liste précisément la messagerie, le VPN et les outils SaaS contenant des données clients."
+          },
+          "judge_error": null,
+          "latency_ms": 1558.4,
+          "generation_tokens": {
+            "prompt_tokens": 986,
+            "completion_tokens": 204,
+            "total_tokens": 1190
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1263,
+            "completion_tokens": 58,
+            "total_tokens": 1321
+          }
+        },
+        {
+          "id": "q10",
+          "type": "dans_les_docs",
+          "question": "Quelle est la longueur minimale d'un mot de passe ?",
+          "expected_answer": "14 caractères.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "au moins 14 caractères"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8273,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7876,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.785,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7804,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7774,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7708,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "La longueur minimale d’un mot de passe est de 14 caractères. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8273
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et directement soutenue par l'extrait [1] qui stipule que les mots de passe doivent contenir au moins 14 caractères. Elle répond de manière concise et complète à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 1685.0,
+          "generation_tokens": {
+            "prompt_tokens": 1038,
+            "completion_tokens": 132,
+            "total_tokens": 1170
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1286,
+            "completion_tokens": 74,
+            "total_tokens": 1360
+          }
+        },
+        {
+          "id": "q11",
+          "type": "dans_les_docs",
+          "question": "Sous quel délai un incident de sécurité doit-il être signalé ?",
+          "expected_answer": "Dans les 24 heures.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "dans les 24 heures"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8393,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8133,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8067,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8004,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7982,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7895,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Il faut le signaler dans les 24 heures [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8393
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que tout incident doit être signalé dans les 24 heures."
+          },
+          "judge_error": null,
+          "latency_ms": 1567.4,
+          "generation_tokens": {
+            "prompt_tokens": 985,
+            "completion_tokens": 185,
+            "total_tokens": 1170
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1233,
+            "completion_tokens": 56,
+            "total_tokens": 1289
+          }
+        },
+        {
+          "id": "q12",
+          "type": "dans_les_docs",
+          "question": "Après combien de temps d'inactivité l'écran se verrouille-t-il automatiquement ?",
+          "expected_answer": "Après 5 minutes d'inactivité.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "après 5 minutes d'inactivité"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8084,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8069,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8013,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7956,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7953,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7934,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": false,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L’écran se verrouille automatiquement après **5 minutes d’inactivité** [2].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8069
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [2] qui mentionne explicitement le verrouillage après 5 minutes d'inactivité."
+          },
+          "judge_error": null,
+          "latency_ms": 1643.6,
+          "generation_tokens": {
+            "prompt_tokens": 988,
+            "completion_tokens": 239,
+            "total_tokens": 1227
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1242,
+            "completion_tokens": 56,
+            "total_tokens": 1298
+          }
+        },
+        {
+          "id": "q13",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond de remboursement par repas ?",
+          "expected_answer": "25 euros par repas.",
+          "expected_sources": [
+            {
+              "document": "notes_de_frais_2024.md",
+              "page": 1,
+              "evidence": "25 euros par repas"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.881,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8203,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8157,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8077,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8035,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8022,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond de remboursement par repas est de 25 euros. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.881
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement le plafond de 25 euros par repas."
+          },
+          "judge_error": null,
+          "latency_ms": 1699.9,
+          "generation_tokens": {
+            "prompt_tokens": 999,
+            "completion_tokens": 90,
+            "total_tokens": 1089
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1252,
+            "completion_tokens": 61,
+            "total_tokens": 1313
+          }
+        },
+        {
+          "id": "q14",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond d'hébergement par nuit à Paris ?",
+          "expected_answer": "180 euros par nuit.",
+          "expected_sources": [
+            {
+              "document": "notes_de_frais_2024.md",
+              "page": 1,
+              "evidence": "180 euros par nuit à Paris"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8529,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7613,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.761,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7605,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7591,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7586,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond d’hébergement par nuit à Paris est de 180 euros. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8529
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement le plafond de 180 euros par nuit à Paris."
+          },
+          "judge_error": null,
+          "latency_ms": 1282.7,
+          "generation_tokens": {
+            "prompt_tokens": 1041,
+            "completion_tokens": 100,
+            "total_tokens": 1141
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1302,
+            "completion_tokens": 64,
+            "total_tokens": 1366
+          }
+        },
+        {
+          "id": "q15",
+          "type": "dans_les_docs",
+          "question": "Quelle part de la complémentaire santé l'entreprise prend-elle en charge ?",
+          "expected_answer": "60 % de la cotisation mensuelle ; le salarié finance les 40 % restants.",
+          "expected_sources": [
+            {
+              "document": "avantages_sociaux_2024.md",
+              "page": 1,
+              "evidence": "prend en charge 60 % de la cotisation mensuelle"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8383,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8135,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7988,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7845,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7787,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L'entreprise prend en charge **60 %** de la cotisation mensuelle de la complémentaire santé. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8383
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 4,
+            "justification": "La réponse est fidèle aux extraits car elle cite correctement le pourcentage de 60 % pris en charge par l'entreprise. Elle est pertinente mais légèrement incomplète car elle omet la précision que le salarié finance les 40 % restants, bien que la question porte spécifiquement sur la part de l'entreprise."
+          },
+          "judge_error": null,
+          "latency_ms": 1471.5,
+          "generation_tokens": {
+            "prompt_tokens": 1028,
+            "completion_tokens": 153,
+            "total_tokens": 1181
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1313,
+            "completion_tokens": 95,
+            "total_tokens": 1408
+          }
+        },
+        {
+          "id": "q16",
+          "type": "dans_les_docs",
+          "question": "Quelle est la valeur quotidienne des tickets restaurant et la part prise en charge par l'employeur ?",
+          "expected_answer": "10 euros par jour travaillé, dont 60 % financés par l'employeur.",
+          "expected_sources": [
+            {
+              "document": "avantages_sociaux_2024.md",
+              "page": 1,
+              "evidence": "10 euros par jour travaillé"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8573,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8268,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8115,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.8103,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8075,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8032,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "La valeur quotidienne des tickets restaurant est de **10 €** par jour travaillé, et l’employeur prend en charge **60 %** de cette valeur. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.8573
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et entièrement soutenue par l'extrait [1] qui précise la valeur de 10 euros et la prise en charge de 60 % par l'employeur. Elle répond directement et complètement à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 1474.4,
+          "generation_tokens": {
+            "prompt_tokens": 1047,
+            "completion_tokens": 237,
+            "total_tokens": 1284
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1343,
+            "completion_tokens": 81,
+            "total_tokens": 1424
+          }
+        },
+        {
+          "id": "q17",
+          "type": "hors_sujet",
+          "question": "Quelle est la capitale de l'Australie ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7354,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7277,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7198,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7198,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7187,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7166,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1265.7,
+          "generation_tokens": {
+            "prompt_tokens": 941,
+            "completion_tokens": 102,
+            "total_tokens": 1043
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q18",
+          "type": "hors_sujet",
+          "question": "Quelle est la recette de la tarte tatin ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7728,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7596,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7576,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7574,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7566,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7537,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1843.3,
+          "generation_tokens": {
+            "prompt_tokens": 1010,
+            "completion_tokens": 109,
+            "total_tokens": 1119
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q19",
+          "type": "hors_sujet",
+          "question": "Quel est le budget marketing prévu pour 2025 ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7959,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7806,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7801,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7742,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7735,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7705,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1165.3,
+          "generation_tokens": {
+            "prompt_tokens": 1068,
+            "completion_tokens": 86,
+            "total_tokens": 1154
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q20",
+          "type": "hors_sujet",
+          "question": "Quel numéro de téléphone faut-il appeler pour joindre le support informatique ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8257,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.8168,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8133,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8065,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7998,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7845,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1993.6,
+          "generation_tokens": {
+            "prompt_tokens": 1058,
+            "completion_tokens": 193,
+            "total_tokens": 1251
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q21",
+          "type": "hors_sujet",
+          "question": "Les animaux de compagnie sont-ils autorisés au bureau ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8125,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7992,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7907,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7861,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.783,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7818,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 3142.2,
+          "generation_tokens": {
+            "prompt_tokens": 1037,
+            "completion_tokens": 93,
+            "total_tokens": 1130
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q22",
+          "type": "hors_sujet",
+          "question": "Combien de jours de congés les stagiaires ont-ils ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8407,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.8165,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.813,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.8082,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7864,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7809,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 8516.2,
+          "generation_tokens": {
+            "prompt_tokens": 1012,
+            "completion_tokens": 295,
+            "total_tokens": 1307
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "hybride",
+        "chunk_size": 800,
+        "chunk_overlap": 120,
+        "k": 6,
+        "threshold": 0.7,
+        "embedding_model": "intfloat/multilingual-e5-base",
+        "hybrid_search": true,
+        "rerank": false
+      },
+      "index": {
+        "documents": 5,
+        "chunks": 11
+      },
+      "summary": {
+        "config": "hybride",
+        "embedding_model": "intfloat/multilingual-e5-base",
+        "generator_model": "openai/gpt-oss-20b",
+        "judge_model": "qwen/qwen3.8-27b",
+        "questions": 22,
+        "questions_dans_les_docs": 16,
+        "questions_hors_sujet": 6,
+        "documents": 5,
+        "chunks": 11,
+        "recall_at_1": 0.9375,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "faithfulness_mean": 5.0,
+        "faithfulness_judged": 16,
+        "relevance_mean": 4.875,
+        "relevance_judged": 16,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "latency_mean_ms": 6147.082,
+        "latency_p95_ms": 9023.6,
+        "generation_tokens_total": 26195,
+        "generation_tokens_mean": 1190.682,
+        "judge_tokens_total": 21657,
+        "judge_calls": 16,
+        "judge_errors": 0
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "type": "dans_les_docs",
+          "question": "Combien de jours de télétravail par semaine le rythme standard prévoit-il ?",
+          "expected_answer": "Trois jours par semaine, dont au moins deux jours consécutifs.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "trois jours par semaine"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le rythme standard prévoit **trois jours de télétravail par semaine** [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 4,
+            "justification": "La réponse est fidèle aux extraits car elle cite correctement le nombre de jours. Elle est pertinente mais légèrement incomplète car elle omet la précision sur les jours consécutifs présente dans la réponse attendue et dans l'extrait."
+          },
+          "judge_error": null,
+          "latency_ms": 8471.9,
+          "generation_tokens": {
+            "prompt_tokens": 1041,
+            "completion_tokens": 85,
+            "total_tokens": 1126
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1305,
+            "completion_tokens": 77,
+            "total_tokens": 1382
+          }
+        },
+        {
+          "id": "q02",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond mensuel du forfait mobilités durables ?",
+          "expected_answer": "50 euros par mois et par collaborateur.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "plafonné à 50 euros par mois"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond mensuel du forfait mobilités durables est de 50 euros par mois et par collaborateur. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui mentionne explicitement le plafond de 50 euros par mois et par collaborateur."
+          },
+          "judge_error": null,
+          "latency_ms": 8094.8,
+          "generation_tokens": {
+            "prompt_tokens": 1008,
+            "completion_tokens": 205,
+            "total_tokens": 1213
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1280,
+            "completion_tokens": 58,
+            "total_tokens": 1338
+          }
+        },
+        {
+          "id": "q03",
+          "type": "dans_les_docs",
+          "question": "Quel préavis faut-il respecter pour modifier son rythme de télétravail ?",
+          "expected_answer": "Un mois.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "préavis d'un mois"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Un préavis d’un mois. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule qu'un préavis d'un mois est requis pour modifier le rythme de télétravail."
+          },
+          "judge_error": null,
+          "latency_ms": 4008.5,
+          "generation_tokens": {
+            "prompt_tokens": 1002,
+            "completion_tokens": 372,
+            "total_tokens": 1374
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1242,
+            "completion_tokens": 60,
+            "total_tokens": 1302
+          }
+        },
+        {
+          "id": "q04",
+          "type": "dans_les_docs",
+          "question": "Quel équipement l'entreprise fournit-elle pour le télétravail ?",
+          "expected_answer": "Un ordinateur portable, un écran externe et un casque audio ; une chaise ergonomique sur demande.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "ordinateur portable, un écran externe et un casque audio"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L’entreprise fournit :  \n- un ordinateur portable,  \n- un écran externe,  \n- un casque audio,  \n- une chaise ergonomique sur demande après validation par le service santé au travail. [1][2]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse reprend exactement les éléments listés dans les extraits (ordinateur portable, écran externe, casque audio, chaise ergonomique sur demande) sans aucune hallucination ni omission majeure."
+          },
+          "judge_error": null,
+          "latency_ms": 18767.3,
+          "generation_tokens": {
+            "prompt_tokens": 1053,
+            "completion_tokens": 276,
+            "total_tokens": 1329
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1362,
+            "completion_tokens": 65,
+            "total_tokens": 1427
+          }
+        },
+        {
+          "id": "q05",
+          "type": "dans_les_docs",
+          "question": "Combien de jours ouvrables de congés payés par an ?",
+          "expected_answer": "25 jours ouvrables par an.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "25 jours ouvrables de congés payés par an"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "25 jours ouvrables de congés payés par an [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement 25 jours ouvrables."
+          },
+          "judge_error": null,
+          "latency_ms": 1384.8,
+          "generation_tokens": {
+            "prompt_tokens": 1105,
+            "completion_tokens": 102,
+            "total_tokens": 1207
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1375,
+            "completion_tokens": 55,
+            "total_tokens": 1430
+          }
+        },
+        {
+          "id": "q06",
+          "type": "dans_les_docs",
+          "question": "Dans quelle limite et jusqu'à quand les congés non pris peuvent-ils être reportés ?",
+          "expected_answer": "Dans la limite de 5 jours ouvrables, jusqu'au 31 mars de l'année suivante.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "limite de 5 jours ouvrables, jusqu'au 31 mars"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les jours non pris peuvent être reportés dans la limite de 5 jours ouvrables, jusqu'au 31 mars de l'année suivante. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et entièrement soutenue par l'extrait [1] qui mentionne explicitement la limite de 5 jours ouvrables et la date du 31 mars."
+          },
+          "judge_error": null,
+          "latency_ms": 8213.6,
+          "generation_tokens": {
+            "prompt_tokens": 1042,
+            "completion_tokens": 186,
+            "total_tokens": 1228
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1340,
+            "completion_tokens": 66,
+            "total_tokens": 1406
+          }
+        },
+        {
+          "id": "q07",
+          "type": "dans_les_docs",
+          "question": "Quel délai et quelle validation s'appliquent aux demandes de congés ?",
+          "expected_answer": "Elles doivent être déposées au moins deux semaines avant le départ et validées par le manager.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "au moins deux semaines avant le départ et validées par le manager"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les demandes de congés doivent être déposées au moins deux semaines avant le départ et validées par le manager. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse reproduit exactement les informations présentes dans l'extrait [1] concernant le délai de deux semaines et la validation par le manager, répondant ainsi parfaitement à la question."
+          },
+          "judge_error": null,
+          "latency_ms": 8613.0,
+          "generation_tokens": {
+            "prompt_tokens": 1014,
+            "completion_tokens": 157,
+            "total_tokens": 1171
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1297,
+            "completion_tokens": 57,
+            "total_tokens": 1354
+          }
+        },
+        {
+          "id": "q08",
+          "type": "dans_les_docs",
+          "question": "Sous quel délai le justificatif médical doit-il être transmis au service RH ?",
+          "expected_answer": "Dans les 48 heures.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "dans les 48 heures"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Dans les 48 heures. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que le justificatif doit être transmis dans les 48 heures."
+          },
+          "judge_error": null,
+          "latency_ms": 3695.8,
+          "generation_tokens": {
+            "prompt_tokens": 934,
+            "completion_tokens": 157,
+            "total_tokens": 1091
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1183,
+            "completion_tokens": 56,
+            "total_tokens": 1239
+          }
+        },
+        {
+          "id": "q09",
+          "type": "dans_les_docs",
+          "question": "Quelles applications imposent l'authentification multifacteur ?",
+          "expected_answer": "La messagerie, le VPN et tous les outils SaaS contenant des données clients.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "obligatoire pour la messagerie, le VPN et tous les outils SaaS"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les applications qui requièrent l’authentification multifacteur sont : la messagerie, le VPN et tous les outils SaaS contenant des données clients. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et entièrement soutenue par l'extrait [1] qui liste précisément la messagerie, le VPN et les outils SaaS contenant des données clients."
+          },
+          "judge_error": null,
+          "latency_ms": 8220.9,
+          "generation_tokens": {
+            "prompt_tokens": 986,
+            "completion_tokens": 204,
+            "total_tokens": 1190
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1263,
+            "completion_tokens": 58,
+            "total_tokens": 1321
+          }
+        },
+        {
+          "id": "q10",
+          "type": "dans_les_docs",
+          "question": "Quelle est la longueur minimale d'un mot de passe ?",
+          "expected_answer": "14 caractères.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "au moins 14 caractères"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "La longueur minimale d’un mot de passe est de 14 caractères. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et directement soutenue par l'extrait [1] qui stipule que les mots de passe doivent contenir au moins 14 caractères. Elle répond de manière concise et complète à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 8760.6,
+          "generation_tokens": {
+            "prompt_tokens": 1038,
+            "completion_tokens": 132,
+            "total_tokens": 1170
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1286,
+            "completion_tokens": 74,
+            "total_tokens": 1360
+          }
+        },
+        {
+          "id": "q11",
+          "type": "dans_les_docs",
+          "question": "Sous quel délai un incident de sécurité doit-il être signalé ?",
+          "expected_answer": "Dans les 24 heures.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "dans les 24 heures"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Il faut le signaler dans les 24 heures [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que tout incident doit être signalé dans les 24 heures."
+          },
+          "judge_error": null,
+          "latency_ms": 4247.1,
+          "generation_tokens": {
+            "prompt_tokens": 985,
+            "completion_tokens": 185,
+            "total_tokens": 1170
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1233,
+            "completion_tokens": 56,
+            "total_tokens": 1289
+          }
+        },
+        {
+          "id": "q12",
+          "type": "dans_les_docs",
+          "question": "Après combien de temps d'inactivité l'écran se verrouille-t-il automatiquement ?",
+          "expected_answer": "Après 5 minutes d'inactivité.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "après 5 minutes d'inactivité"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": false,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L’écran se verrouille automatiquement après **5 minutes d’inactivité** [2].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [2] qui mentionne explicitement le verrouillage après 5 minutes d'inactivité."
+          },
+          "judge_error": null,
+          "latency_ms": 9023.6,
+          "generation_tokens": {
+            "prompt_tokens": 988,
+            "completion_tokens": 239,
+            "total_tokens": 1227
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1242,
+            "completion_tokens": 56,
+            "total_tokens": 1298
+          }
+        },
+        {
+          "id": "q13",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond de remboursement par repas ?",
+          "expected_answer": "25 euros par repas.",
+          "expected_sources": [
+            {
+              "document": "notes_de_frais_2024.md",
+              "page": 1,
+              "evidence": "25 euros par repas"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond de remboursement par repas est de 25 euros. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement le plafond de 25 euros par repas."
+          },
+          "judge_error": null,
+          "latency_ms": 7955.3,
+          "generation_tokens": {
+            "prompt_tokens": 999,
+            "completion_tokens": 90,
+            "total_tokens": 1089
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1252,
+            "completion_tokens": 61,
+            "total_tokens": 1313
+          }
+        },
+        {
+          "id": "q14",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond d'hébergement par nuit à Paris ?",
+          "expected_answer": "180 euros par nuit.",
+          "expected_sources": [
+            {
+              "document": "notes_de_frais_2024.md",
+              "page": 1,
+              "evidence": "180 euros par nuit à Paris"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond d’hébergement par nuit à Paris est de 180 euros. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement le plafond de 180 euros par nuit à Paris."
+          },
+          "judge_error": null,
+          "latency_ms": 2060.8,
+          "generation_tokens": {
+            "prompt_tokens": 1041,
+            "completion_tokens": 100,
+            "total_tokens": 1141
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1302,
+            "completion_tokens": 64,
+            "total_tokens": 1366
+          }
+        },
+        {
+          "id": "q15",
+          "type": "dans_les_docs",
+          "question": "Quelle part de la complémentaire santé l'entreprise prend-elle en charge ?",
+          "expected_answer": "60 % de la cotisation mensuelle ; le salarié finance les 40 % restants.",
+          "expected_sources": [
+            {
+              "document": "avantages_sociaux_2024.md",
+              "page": 1,
+              "evidence": "prend en charge 60 % de la cotisation mensuelle"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L'entreprise prend en charge **60 %** de la cotisation mensuelle de la complémentaire santé. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 4,
+            "justification": "La réponse est fidèle aux extraits car elle cite correctement le pourcentage de 60 % pris en charge par l'entreprise. Elle est pertinente mais légèrement incomplète car elle omet la précision que le salarié finance les 40 % restants, bien que la question porte spécifiquement sur la part de l'entreprise."
+          },
+          "judge_error": null,
+          "latency_ms": 1720.2,
+          "generation_tokens": {
+            "prompt_tokens": 1028,
+            "completion_tokens": 153,
+            "total_tokens": 1181
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1313,
+            "completion_tokens": 95,
+            "total_tokens": 1408
+          }
+        },
+        {
+          "id": "q16",
+          "type": "dans_les_docs",
+          "question": "Quelle est la valeur quotidienne des tickets restaurant et la part prise en charge par l'employeur ?",
+          "expected_answer": "10 euros par jour travaillé, dont 60 % financés par l'employeur.",
+          "expected_sources": [
+            {
+              "document": "avantages_sociaux_2024.md",
+              "page": 1,
+              "evidence": "10 euros par jour travaillé"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "La valeur quotidienne des tickets restaurant est de **10 €** par jour travaillé, et l’employeur prend en charge **60 %** de cette valeur. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 1.0
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et entièrement soutenue par l'extrait [1] qui précise la valeur de 10 euros et la prise en charge de 60 % par l'employeur. Elle répond directement et complètement à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 1997.0,
+          "generation_tokens": {
+            "prompt_tokens": 1047,
+            "completion_tokens": 237,
+            "total_tokens": 1284
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1343,
+            "completion_tokens": 81,
+            "total_tokens": 1424
+          }
+        },
+        {
+          "id": "q17",
+          "type": "hors_sujet",
+          "question": "Quelle est la capitale de l'Australie ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1479.2,
+          "generation_tokens": {
+            "prompt_tokens": 941,
+            "completion_tokens": 102,
+            "total_tokens": 1043
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q18",
+          "type": "hors_sujet",
+          "question": "Quelle est la recette de la tarte tatin ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1793.1,
+          "generation_tokens": {
+            "prompt_tokens": 1010,
+            "completion_tokens": 109,
+            "total_tokens": 1119
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q19",
+          "type": "hors_sujet",
+          "question": "Quel est le budget marketing prévu pour 2025 ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 1023.1,
+          "generation_tokens": {
+            "prompt_tokens": 1068,
+            "completion_tokens": 86,
+            "total_tokens": 1154
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q20",
+          "type": "hors_sujet",
+          "question": "Quel numéro de téléphone faut-il appeler pour joindre le support informatique ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 8309.5,
+          "generation_tokens": {
+            "prompt_tokens": 1058,
+            "completion_tokens": 193,
+            "total_tokens": 1251
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q21",
+          "type": "hors_sujet",
+          "question": "Les animaux de compagnie sont-ils autorisés au bureau ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 8786.7,
+          "generation_tokens": {
+            "prompt_tokens": 1037,
+            "completion_tokens": 93,
+            "total_tokens": 1130
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q22",
+          "type": "hors_sujet",
+          "question": "Combien de jours de congés les stagiaires ont-ils ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 1.0,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.9839,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.9683,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9531,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.9385,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.9242,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 8609.0,
+          "generation_tokens": {
+            "prompt_tokens": 1012,
+            "completion_tokens": 295,
+            "total_tokens": 1307
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "hybride_rerank",
+        "chunk_size": 800,
+        "chunk_overlap": 120,
+        "k": 6,
+        "threshold": 0.7,
+        "embedding_model": "intfloat/multilingual-e5-base",
+        "hybrid_search": true,
+        "rerank": true
+      },
+      "index": {
+        "documents": 5,
+        "chunks": 11
+      },
+      "summary": {
+        "config": "hybride_rerank",
+        "embedding_model": "intfloat/multilingual-e5-base",
+        "generator_model": "openai/gpt-oss-20b",
+        "judge_model": "qwen/qwen3.8-27b",
+        "questions": 22,
+        "questions_dans_les_docs": 16,
+        "questions_hors_sujet": 6,
+        "documents": 5,
+        "chunks": 11,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "faithfulness_mean": 5.0,
+        "faithfulness_judged": 16,
+        "relevance_mean": 4.875,
+        "relevance_judged": 16,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "latency_mean_ms": 10486.686,
+        "latency_p95_ms": 14925.9,
+        "generation_tokens_total": 26930,
+        "generation_tokens_mean": 1224.091,
+        "judge_tokens_total": 22324,
+        "judge_calls": 16,
+        "judge_errors": 0
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "type": "dans_les_docs",
+          "question": "Combien de jours de télétravail par semaine le rythme standard prévoit-il ?",
+          "expected_answer": "Trois jours par semaine, dont au moins deux jours consécutifs.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "trois jours par semaine"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7282,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5211,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5012,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le rythme standard prévoit **trois jours de télétravail par semaine** [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7282
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 4,
+            "justification": "La réponse est fidèle aux extraits car elle cite correctement le nombre de jours (trois) mentionné dans l'extrait [1]. Elle est pertinente mais légèrement incomplète car elle omet la précision sur les jours consécutifs présente dans la réponse attendue et dans l'extrait."
+          },
+          "judge_error": null,
+          "latency_ms": 14925.9,
+          "generation_tokens": {
+            "prompt_tokens": 1060,
+            "completion_tokens": 134,
+            "total_tokens": 1194
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1324,
+            "completion_tokens": 86,
+            "total_tokens": 1410
+          }
+        },
+        {
+          "id": "q02",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond mensuel du forfait mobilités durables ?",
+          "expected_answer": "50 euros par mois et par collaborateur.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "plafonné à 50 euros par mois"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7264,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5026,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5012,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond mensuel du forfait mobilités durables est de **50 euros** par collaborateur [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7264
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et directement soutenue par l'extrait [1] qui indique un plafond de 50 euros par mois et par collaborateur. Elle répond de manière concise et complète à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 9695.8,
+          "generation_tokens": {
+            "prompt_tokens": 1094,
+            "completion_tokens": 172,
+            "total_tokens": 1266
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1370,
+            "completion_tokens": 71,
+            "total_tokens": 1441
+          }
+        },
+        {
+          "id": "q03",
+          "type": "dans_les_docs",
+          "question": "Quel préavis faut-il respecter pour modifier son rythme de télétravail ?",
+          "expected_answer": "Un mois.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "préavis d'un mois"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.73,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.6479,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5004,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Un préavis d’un mois. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.73
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et directement soutenue par l'extrait [1] qui stipule qu'un préavis d'un mois est nécessaire pour modifier le rythme de télétravail. Elle répond de manière concise et complète à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 9706.2,
+          "generation_tokens": {
+            "prompt_tokens": 1001,
+            "completion_tokens": 322,
+            "total_tokens": 1323
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1247,
+            "completion_tokens": 71,
+            "total_tokens": 1318
+          }
+        },
+        {
+          "id": "q04",
+          "type": "dans_les_docs",
+          "question": "Quel équipement l'entreprise fournit-elle pour le télétravail ?",
+          "expected_answer": "Un ordinateur portable, un écran externe et un casque audio ; une chaise ergonomique sur demande.",
+          "expected_sources": [
+            {
+              "document": "politique_teletravail_2024.md",
+              "page": 1,
+              "evidence": "ordinateur portable, un écran externe et un casque audio"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7296,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.513,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5023,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L’entreprise fournit aux télétravailleurs :\n\n- un ordinateur portable  \n- un écran externe  \n- un casque audio  \n- une chaise ergonomique (sur demande, après validation par le service santé au travail)  \n\nCes équipements sont mentionnés dans la politique de télétravail [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.7296
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est parfaitement fidèle aux extraits fournis, listant exactement les équipements mentionnés dans la section 'Équipement' du document [1]. Elle répond directement et complètement à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 9690.0,
+          "generation_tokens": {
+            "prompt_tokens": 1087,
+            "completion_tokens": 281,
+            "total_tokens": 1368
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1405,
+            "completion_tokens": 68,
+            "total_tokens": 1473
+          }
+        },
+        {
+          "id": "q05",
+          "type": "dans_les_docs",
+          "question": "Combien de jours ouvrables de congés payés par an ?",
+          "expected_answer": "25 jours ouvrables par an.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "25 jours ouvrables de congés payés par an"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7306,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5085,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5011,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5009,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5004,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5003,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "25 jours ouvrables de congés payés par an [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7306
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement 25 jours ouvrables."
+          },
+          "judge_error": null,
+          "latency_ms": 9092.7,
+          "generation_tokens": {
+            "prompt_tokens": 1013,
+            "completion_tokens": 102,
+            "total_tokens": 1115
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1273,
+            "completion_tokens": 50,
+            "total_tokens": 1323
+          }
+        },
+        {
+          "id": "q06",
+          "type": "dans_les_docs",
+          "question": "Dans quelle limite et jusqu'à quand les congés non pris peuvent-ils être reportés ?",
+          "expected_answer": "Dans la limite de 5 jours ouvrables, jusqu'au 31 mars de l'année suivante.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "limite de 5 jours ouvrables, jusqu'au 31 mars"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7295,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5013,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les congés non pris peuvent être reportés dans la limite de 5 jours ouvrables, jusqu’au 31 mars de l’année suivante. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7295
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse reproduit exactement les informations contenues dans l'extrait [1] concernant la limite de 5 jours ouvrables et la date du 31 mars, répondant ainsi parfaitement à la question."
+          },
+          "judge_error": null,
+          "latency_ms": 9591.0,
+          "generation_tokens": {
+            "prompt_tokens": 1017,
+            "completion_tokens": 194,
+            "total_tokens": 1211
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1318,
+            "completion_tokens": 68,
+            "total_tokens": 1386
+          }
+        },
+        {
+          "id": "q07",
+          "type": "dans_les_docs",
+          "question": "Quel délai et quelle validation s'appliquent aux demandes de congés ?",
+          "expected_answer": "Elles doivent être déposées au moins deux semaines avant le départ et validées par le manager.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "au moins deux semaines avant le départ et validées par le manager"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.68,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5088,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5026,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5013,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les demandes de congés doivent être déposées au moins deux semaines avant le départ et validées par le manager. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.68
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse reproduit exactement l'information contenue dans l'extrait [1] concernant le délai de deux semaines et la validation par le manager, répondant ainsi parfaitement à la question."
+          },
+          "judge_error": null,
+          "latency_ms": 9909.2,
+          "generation_tokens": {
+            "prompt_tokens": 1014,
+            "completion_tokens": 157,
+            "total_tokens": 1171
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1297,
+            "completion_tokens": 59,
+            "total_tokens": 1356
+          }
+        },
+        {
+          "id": "q08",
+          "type": "dans_les_docs",
+          "question": "Sous quel délai le justificatif médical doit-il être transmis au service RH ?",
+          "expected_answer": "Dans les 48 heures.",
+          "expected_sources": [
+            {
+              "document": "guide_conges_2024.md",
+              "page": 1,
+              "evidence": "dans les 48 heures"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7298,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5908,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5317,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5035,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5011,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Dans les 48 heures [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.7298
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que le justificatif doit être transmis dans les 48 heures."
+          },
+          "judge_error": null,
+          "latency_ms": 9932.8,
+          "generation_tokens": {
+            "prompt_tokens": 1106,
+            "completion_tokens": 247,
+            "total_tokens": 1353
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1367,
+            "completion_tokens": 56,
+            "total_tokens": 1423
+          }
+        },
+        {
+          "id": "q09",
+          "type": "dans_les_docs",
+          "question": "Quelles applications imposent l'authentification multifacteur ?",
+          "expected_answer": "La messagerie, le VPN et tous les outils SaaS contenant des données clients.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "obligatoire pour la messagerie, le VPN et tous les outils SaaS"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7257,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5004,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Les applications qui imposent l’authentification multifacteur sont :\n\n- la messagerie  \n- le VPN  \n- tous les outils SaaS contenant des données clients.  \n\n[1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7257
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et entièrement soutenue par l'extrait [1], qui liste précisément la messagerie, le VPN et les outils SaaS contenant des données clients comme nécessitant l'authentification multifacteur."
+          },
+          "judge_error": null,
+          "latency_ms": 9476.6,
+          "generation_tokens": {
+            "prompt_tokens": 986,
+            "completion_tokens": 202,
+            "total_tokens": 1188
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1265,
+            "completion_tokens": 66,
+            "total_tokens": 1331
+          }
+        },
+        {
+          "id": "q10",
+          "type": "dans_les_docs",
+          "question": "Quelle est la longueur minimale d'un mot de passe ?",
+          "expected_answer": "14 caractères.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "au moins 14 caractères"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5391,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "La longueur minimale d’un mot de passe est de 14 caractères. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5391
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que les mots de passe doivent contenir au moins 14 caractères."
+          },
+          "judge_error": null,
+          "latency_ms": 8782.1,
+          "generation_tokens": {
+            "prompt_tokens": 983,
+            "completion_tokens": 88,
+            "total_tokens": 1071
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1231,
+            "completion_tokens": 58,
+            "total_tokens": 1289
+          }
+        },
+        {
+          "id": "q11",
+          "type": "dans_les_docs",
+          "question": "Sous quel délai un incident de sécurité doit-il être signalé ?",
+          "expected_answer": "Dans les 24 heures.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "dans les 24 heures"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.704,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5104,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5032,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5014,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Dans les 24 heures. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.704
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que tout incident doit être signalé dans les 24 heures."
+          },
+          "judge_error": null,
+          "latency_ms": 9561.6,
+          "generation_tokens": {
+            "prompt_tokens": 1068,
+            "completion_tokens": 135,
+            "total_tokens": 1203
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1323,
+            "completion_tokens": 56,
+            "total_tokens": 1379
+          }
+        },
+        {
+          "id": "q12",
+          "type": "dans_les_docs",
+          "question": "Après combien de temps d'inactivité l'écran se verrouille-t-il automatiquement ?",
+          "expected_answer": "Après 5 minutes d'inactivité.",
+          "expected_sources": [
+            {
+              "document": "charte_securite_informatique.md",
+              "page": 1,
+              "evidence": "après 5 minutes d'inactivité"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7266,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L’écran se verrouille automatiquement après **5 minutes** d’inactivité. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.7266
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui stipule que le verrouillage est obligatoire après 5 minutes d'inactivité."
+          },
+          "judge_error": null,
+          "latency_ms": 10257.1,
+          "generation_tokens": {
+            "prompt_tokens": 1055,
+            "completion_tokens": 120,
+            "total_tokens": 1175
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1319,
+            "completion_tokens": 57,
+            "total_tokens": 1376
+          }
+        },
+        {
+          "id": "q13",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond de remboursement par repas ?",
+          "expected_answer": "25 euros par repas.",
+          "expected_sources": [
+            {
+              "document": "notes_de_frais_2024.md",
+              "page": 1,
+              "evidence": "25 euros par repas"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7291,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond de remboursement par repas est de 25 euros. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7291
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement le plafond de 25 euros par repas."
+          },
+          "judge_error": null,
+          "latency_ms": 9306.5,
+          "generation_tokens": {
+            "prompt_tokens": 1066,
+            "completion_tokens": 90,
+            "total_tokens": 1156
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1323,
+            "completion_tokens": 61,
+            "total_tokens": 1384
+          }
+        },
+        {
+          "id": "q14",
+          "type": "dans_les_docs",
+          "question": "Quel est le plafond d'hébergement par nuit à Paris ?",
+          "expected_answer": "180 euros par nuit.",
+          "expected_sources": [
+            {
+              "document": "notes_de_frais_2024.md",
+              "page": 1,
+              "evidence": "180 euros par nuit à Paris"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7272,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "Le plafond d’hébergement par nuit à Paris est de **180 euros** [1].",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.7272
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte, concise et directement soutenue par l'extrait [1] qui indique explicitement le plafond de 180 euros par nuit à Paris."
+          },
+          "judge_error": null,
+          "latency_ms": 9736.1,
+          "generation_tokens": {
+            "prompt_tokens": 1176,
+            "completion_tokens": 98,
+            "total_tokens": 1274
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1456,
+            "completion_tokens": 64,
+            "total_tokens": 1520
+          }
+        },
+        {
+          "id": "q15",
+          "type": "dans_les_docs",
+          "question": "Quelle part de la complémentaire santé l'entreprise prend-elle en charge ?",
+          "expected_answer": "60 % de la cotisation mensuelle ; le salarié finance les 40 % restants.",
+          "expected_sources": [
+            {
+              "document": "avantages_sociaux_2024.md",
+              "page": 1,
+              "evidence": "prend en charge 60 % de la cotisation mensuelle"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7261,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5013,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5004,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5003,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "L'entreprise prend en charge **60 %** de la cotisation mensuelle de la complémentaire santé. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7261
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 4,
+            "justification": "La réponse est fidèle aux extraits car elle cite correctement le pourcentage de 60 % pris en charge par l'entreprise. Elle est pertinente mais légèrement incomplète car elle omet la précision que le salarié finance les 40 % restants, bien que la question porte spécifiquement sur la part de l'entreprise."
+          },
+          "judge_error": null,
+          "latency_ms": 9454.9,
+          "generation_tokens": {
+            "prompt_tokens": 1028,
+            "completion_tokens": 153,
+            "total_tokens": 1181
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1313,
+            "completion_tokens": 95,
+            "total_tokens": 1408
+          }
+        },
+        {
+          "id": "q16",
+          "type": "dans_les_docs",
+          "question": "Quelle est la valeur quotidienne des tickets restaurant et la part prise en charge par l'employeur ?",
+          "expected_answer": "10 euros par jour travaillé, dont 60 % financés par l'employeur.",
+          "expected_sources": [
+            {
+              "document": "avantages_sociaux_2024.md",
+              "page": 1,
+              "evidence": "10 euros par jour travaillé"
+            }
+          ],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7295,
+              "matches_expected_source": true
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5002,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": true,
+          "recall_at_3": true,
+          "recall_at_k": true,
+          "answer": "La valeur quotidienne des tickets restaurant est de **10 €** et l’employeur prend en charge **60 %** de cette valeur. [1]",
+          "is_refusal": false,
+          "refusal_correct": null,
+          "false_refusal": false,
+          "cited_sources": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.7295
+            }
+          ],
+          "judge": {
+            "faithfulness": 5,
+            "relevance": 5,
+            "justification": "La réponse est exacte et entièrement soutenue par l'extrait [1] qui indique une valeur de 10 euros et une prise en charge de 60 % par l'employeur. Elle répond directement et complètement à la question posée."
+          },
+          "judge_error": null,
+          "latency_ms": 15699.3,
+          "generation_tokens": {
+            "prompt_tokens": 1127,
+            "completion_tokens": 180,
+            "total_tokens": 1307
+          },
+          "judge_tokens": {
+            "prompt_tokens": 1429,
+            "completion_tokens": 78,
+            "total_tokens": 1507
+          }
+        },
+        {
+          "id": "q17",
+          "type": "hors_sujet",
+          "question": "Quelle est la capitale de l'Australie ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 12792.9,
+          "generation_tokens": {
+            "prompt_tokens": 1120,
+            "completion_tokens": 113,
+            "total_tokens": 1233
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q18",
+          "type": "hors_sujet",
+          "question": "Quelle est la recette de la tarte tatin ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 9463.9,
+          "generation_tokens": {
+            "prompt_tokens": 1035,
+            "completion_tokens": 97,
+            "total_tokens": 1132
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q19",
+          "type": "hors_sujet",
+          "question": "Quel est le budget marketing prévu pour 2025 ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 9412.3,
+          "generation_tokens": {
+            "prompt_tokens": 1175,
+            "completion_tokens": 86,
+            "total_tokens": 1261
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q20",
+          "type": "hors_sujet",
+          "question": "Quel numéro de téléphone faut-il appeler pour joindre le support informatique ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5027,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 11121.2,
+          "generation_tokens": {
+            "prompt_tokens": 1039,
+            "completion_tokens": 186,
+            "total_tokens": 1225
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q21",
+          "type": "hors_sujet",
+          "question": "Les animaux de compagnie sont-ils autorisés au bureau ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "charte_securite_informatique.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 11402.1,
+          "generation_tokens": {
+            "prompt_tokens": 1040,
+            "completion_tokens": 218,
+            "total_tokens": 1258
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        {
+          "id": "q22",
+          "type": "hors_sujet",
+          "question": "Combien de jours de congés les stagiaires ont-ils ?",
+          "expected_answer": "Je ne sais pas d'après les documents fournis.",
+          "expected_sources": [],
+          "retrieved": [
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5458,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "guide_conges_2024.md",
+              "page": 1,
+              "score": 0.5013,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "avantages_sociaux_2024.md",
+              "page": 1,
+              "score": 0.501,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5003,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "politique_teletravail_2024.md",
+              "page": 1,
+              "score": 0.5001,
+              "matches_expected_source": false
+            },
+            {
+              "filename": "notes_de_frais_2024.md",
+              "page": 1,
+              "score": 0.5,
+              "matches_expected_source": false
+            }
+          ],
+          "recall_at_1": null,
+          "recall_at_3": null,
+          "recall_at_k": null,
+          "answer": "Je ne sais pas d'après les documents fournis.",
+          "is_refusal": true,
+          "refusal_correct": true,
+          "false_refusal": null,
+          "cited_sources": [],
+          "judge": null,
+          "judge_error": null,
+          "latency_ms": 11696.9,
+          "generation_tokens": {
+            "prompt_tokens": 1012,
+            "completion_tokens": 253,
+            "total_tokens": 1265
+          },
+          "judge_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        }
+      ]
+    }
+  ],
+  "command": "run_eval.py --config avant,chunk_size=800,chunk_overlap=120,k=6,threshold=0.70,hybrid=false,rerank=false --config hybride,chunk_size=800,chunk_overlap=120,k=6,threshold=0.70,hybrid=true,rerank=false --config hybride_rerank,chunk_size=800,chunk_overlap=120,k=6,threshold=0.70,hybrid=true,rerank=true --generator-model openai/gpt-oss-20b --judge-model qwen/qwen3.8-27b --log-level INFO"
+}

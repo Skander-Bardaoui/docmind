@@ -1,0 +1,342 @@
+2026-11-09 08:06:49,356 INFO docmind.evaluation: Évaluation : 22 questions, 5 documents, 3 configurations
+2026-11-09 08:06:49,498 INFO docmind.evaluation: Configuration avant : indexation du corpus
+2026-11-09 08:07:13,963 INFO sentence_transformers.base.model: No device provided, using cpu
+2026-11-09 08:07:14,262 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-09 08:07:14,264 WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-09 08:07:14,313 INFO httpx2: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-base/d128750597153bb5987e10b1c3493a34e5a4502a/modules.json?%2Fintfloat%2Fmultilingual-e5-base%2Fresolve%2Fmain%2Fmodules.json=&etag=%22ac2039abdf6ff023b27c919bb9675cfe378cb10f%22 "HTTP/1.1 200 OK"
+2026-11-09 08:07:14,466 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/config_sentence_transformers.json "HTTP/1.1 404 Not Found"
+2026-11-09 08:07:14,467 INFO sentence_transformers.base.model: Loading SentenceTransformer model from intfloat/multilingual-e5-base.
+2026-11-09 08:07:14,626 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/config_sentence_transformers.json "HTTP/1.1 404 Not Found"
+2026-11-09 08:07:14,774 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-11-09 08:07:14,823 INFO httpx2: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-base/d128750597153bb5987e10b1c3493a34e5a4502a/README.md?%2Fintfloat%2Fmultilingual-e5-base%2Fresolve%2Fmain%2FREADME.md=&etag=%22cb9a717ebcd784123f8bc5ea79b4ba0db4cf2f1d%22 "HTTP/1.1 200 OK"
+2026-11-09 08:07:14,981 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-09 08:07:15,029 INFO httpx2: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-base/d128750597153bb5987e10b1c3493a34e5a4502a/modules.json?%2Fintfloat%2Fmultilingual-e5-base%2Fresolve%2Fmain%2Fmodules.json=&etag=%22ac2039abdf6ff023b27c919bb9675cfe378cb10f%22 "HTTP/1.1 200 OK"
+2026-11-09 08:07:15,171 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-09 08:07:15,216 INFO httpx2: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-base/d128750597153bb5987e10b1c3493a34e5a4502a/sentence_bert_config.json?%2Fintfloat%2Fmultilingual-e5-base%2Fresolve%2Fmain%2Fsentence_bert_config.json=&etag=%224eca68d85ecd3034cf4174d8a4033a75344ea62d%22 "HTTP/1.1 200 OK"
+2026-11-09 08:07:15,370 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-11-09 08:07:15,540 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base "HTTP/1.1 200 OK"
+2026-11-09 08:07:15,762 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 71/199 [00:00<00:00, 694.09it/s]Loading weights:  80%|███████▉  | 159/199 [00:00<00:00, 795.58it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 922.45it/s]
+2026-11-09 08:07:16,636 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base "HTTP/1.1 200 OK"
+2026-11-09 08:07:16,823 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-09 08:07:16,980 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-09 08:07:20,615 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base "HTTP/1.1 200 OK"
+2026-11-09 08:07:20,802 INFO httpx2: HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-base/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-09 08:07:20,835 INFO httpx2: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-base/d128750597153bb5987e10b1c3493a34e5a4502a/1_Pooling%2Fconfig.json?%2Fintfloat%2Fmultilingual-e5-base%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%222a824fa43c359360ecddb16808b539c6be892fef%22 "HTTP/1.1 200 OK"
+2026-11-09 08:07:20,990 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-base "HTTP/1.1 200 OK"
+2026-11-09 08:07:25,050 INFO docmind.evaluation: Configuration avant : 5 documents, 11 chunks
+2026-11-09 08:07:25,860 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:27,104 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:27,106 INFO docmind.evaluation: avant/q01 recall=True refus=False fidélité=4 pertinence=4 tokens=1126
+2026-11-09 08:07:28,568 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:30,075 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:30,077 INFO docmind.evaluation: avant/q02 recall=True refus=False fidélité=5 pertinence=5 tokens=1211
+2026-11-09 08:07:31,817 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:33,059 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:33,061 INFO docmind.evaluation: avant/q03 recall=True refus=False fidélité=5 pertinence=5 tokens=1374
+2026-11-09 08:07:34,657 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:36,020 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:36,022 INFO docmind.evaluation: avant/q04 recall=True refus=False fidélité=5 pertinence=5 tokens=1329
+2026-11-09 08:07:37,712 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:39,272 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:39,273 INFO docmind.evaluation: avant/q05 recall=True refus=False fidélité=5 pertinence=5 tokens=1207
+2026-11-09 08:07:40,780 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:42,032 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:42,034 INFO docmind.evaluation: avant/q06 recall=True refus=False fidélité=5 pertinence=5 tokens=1228
+2026-11-09 08:07:43,587 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:44,752 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:07:44,753 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:07:47,578 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:47,580 INFO docmind.evaluation: avant/q07 recall=True refus=False fidélité=5 pertinence=5 tokens=1171
+2026-11-09 08:07:48,880 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:50,081 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:07:50,082 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:07:52,472 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:07:52,473 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:07:57,857 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:07:57,859 INFO docmind.evaluation: avant/q08 recall=True refus=False fidélité=5 pertinence=5 tokens=1083
+2026-11-09 08:07:59,416 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:00,349 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:00,350 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:08:02,822 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:02,823 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:08:07,316 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:07,318 INFO docmind.evaluation: avant/q09 recall=True refus=False fidélité=5 pertinence=5 tokens=1190
+2026-11-09 08:08:09,002 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:10,157 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:10,158 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:08:12,293 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:12,294 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:08:16,591 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:16,592 WARNING docmind.evaluation: Groq RateLimitError (tentative 3/5), nouvelle tentative dans 8.0s
+2026-11-09 08:08:26,894 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:26,896 INFO docmind.evaluation: avant/q10 recall=True refus=False fidélité=5 pertinence=5 tokens=1170
+2026-11-09 08:08:28,463 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:29,766 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:29,767 INFO docmind.evaluation: avant/q11 recall=True refus=False fidélité=5 pertinence=5 tokens=1170
+2026-11-09 08:08:31,410 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:32,545 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:32,546 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:08:34,847 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:34,848 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:08:39,959 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:39,961 INFO docmind.evaluation: avant/q12 recall=True refus=False fidélité=5 pertinence=5 tokens=1227
+2026-11-09 08:08:41,659 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:42,747 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:42,749 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:08:45,057 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:45,058 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:08:49,167 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:08:49,168 WARNING docmind.evaluation: Groq RateLimitError (tentative 3/5), nouvelle tentative dans 8.0s
+2026-11-09 08:08:58,534 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:08:58,536 INFO docmind.evaluation: avant/q13 recall=True refus=False fidélité=5 pertinence=5 tokens=1089
+2026-11-09 08:08:59,818 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:01,636 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:01,638 INFO docmind.evaluation: avant/q14 recall=True refus=False fidélité=5 pertinence=5 tokens=1141
+2026-11-09 08:09:03,107 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:04,131 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:04,132 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:09:06,546 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:06,548 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:09:11,152 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:11,153 WARNING docmind.evaluation: Groq RateLimitError (tentative 3/5), nouvelle tentative dans 8.0s
+2026-11-09 08:09:20,741 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:20,744 INFO docmind.evaluation: avant/q15 recall=True refus=False fidélité=5 pertinence=4 tokens=1181
+2026-11-09 08:09:22,217 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:23,220 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:23,221 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:09:25,938 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:25,940 INFO docmind.evaluation: avant/q16 recall=True refus=False fidélité=5 pertinence=5 tokens=1284
+2026-11-09 08:09:27,204 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:27,206 INFO docmind.evaluation: avant/q17 recall=None refus=True fidélité=- pertinence=- tokens=1043
+2026-11-09 08:09:29,048 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:29,049 INFO docmind.evaluation: avant/q18 recall=None refus=True fidélité=- pertinence=- tokens=1119
+2026-11-09 08:09:30,213 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:30,215 INFO docmind.evaluation: avant/q19 recall=None refus=True fidélité=- pertinence=- tokens=1154
+2026-11-09 08:09:32,207 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:32,209 INFO docmind.evaluation: avant/q20 recall=None refus=True fidélité=- pertinence=- tokens=1251
+2026-11-09 08:09:33,010 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:33,011 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:09:35,350 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:35,352 INFO docmind.evaluation: avant/q21 recall=None refus=True fidélité=- pertinence=- tokens=1130
+2026-11-09 08:09:36,644 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:36,644 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:09:38,878 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:38,879 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:09:43,866 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:43,868 INFO docmind.evaluation: avant/q22 recall=None refus=True fidélité=- pertinence=- tokens=1307
+2026-11-09 08:09:43,869 INFO docmind.evaluation: Configuration hybride : indexation du corpus
+2026-11-09 08:09:46,334 INFO docmind.evaluation: Configuration hybride : 5 documents, 11 chunks
+2026-11-09 08:09:46,493 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:46,495 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:09:48,926 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:48,928 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:09:54,804 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:55,814 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:09:55,816 INFO docmind.evaluation: hybride/q01 recall=True refus=False fidélité=5 pertinence=4 tokens=1126
+2026-11-09 08:09:56,817 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:56,818 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:09:59,338 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:09:59,339 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:10:03,909 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:05,402 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:05,405 INFO docmind.evaluation: hybride/q02 recall=True refus=False fidélité=5 pertinence=5 tokens=1213
+2026-11-09 08:10:06,582 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:06,584 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:10:09,412 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:10,815 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:10,817 INFO docmind.evaluation: hybride/q03 recall=True refus=False fidélité=5 pertinence=5 tokens=1374
+2026-11-09 08:10:11,827 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:11,828 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:10:14,264 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:14,265 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:10:18,808 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:18,808 WARNING docmind.evaluation: Groq RateLimitError (tentative 3/5), nouvelle tentative dans 8.0s
+2026-11-09 08:10:29,581 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:30,481 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:30,483 INFO docmind.evaluation: hybride/q04 recall=True refus=False fidélité=5 pertinence=5 tokens=1329
+2026-11-09 08:10:31,866 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:33,496 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:33,498 INFO docmind.evaluation: hybride/q05 recall=True refus=False fidélité=5 pertinence=5 tokens=1207
+2026-11-09 08:10:34,623 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:34,624 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:10:37,107 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:37,108 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:10:41,710 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:43,252 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:43,254 INFO docmind.evaluation: hybride/q06 recall=True refus=False fidélité=5 pertinence=5 tokens=1228
+2026-11-09 08:10:44,446 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:44,447 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:10:46,896 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:46,897 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:10:51,864 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:53,422 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:53,423 INFO docmind.evaluation: hybride/q07 recall=True refus=False fidélité=5 pertinence=5 tokens=1171
+2026-11-09 08:10:54,604 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:54,605 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:10:57,118 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:58,775 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:10:58,777 INFO docmind.evaluation: hybride/q08 recall=True refus=False fidélité=5 pertinence=5 tokens=1091
+2026-11-09 08:10:59,741 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:10:59,742 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:02,087 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:02,088 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:11:06,996 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:08,606 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:08,607 INFO docmind.evaluation: hybride/q09 recall=True refus=False fidélité=5 pertinence=5 tokens=1190
+2026-11-09 08:11:09,694 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:09,695 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:11,868 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:11,868 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:11:17,366 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:18,328 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:18,329 INFO docmind.evaluation: hybride/q10 recall=True refus=False fidélité=5 pertinence=5 tokens=1170
+2026-11-09 08:11:19,526 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:19,527 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:22,575 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:23,578 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:23,579 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:26,268 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:26,273 INFO docmind.evaluation: hybride/q11 recall=True refus=False fidélité=5 pertinence=5 tokens=1170
+2026-11-09 08:11:27,535 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:27,536 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:30,005 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:30,006 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:11:35,295 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:37,163 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:37,165 INFO docmind.evaluation: hybride/q12 recall=True refus=False fidélité=5 pertinence=5 tokens=1227
+2026-11-09 08:11:37,493 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:37,494 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:39,686 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:39,687 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:11:45,119 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:46,175 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:46,176 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:48,704 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:48,706 INFO docmind.evaluation: hybride/q13 recall=True refus=False fidélité=5 pertinence=5 tokens=1089
+2026-11-09 08:11:50,766 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:51,484 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:51,485 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:11:53,993 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:11:53,994 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:11:59,105 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:11:59,107 INFO docmind.evaluation: hybride/q14 recall=True refus=False fidélité=5 pertinence=5 tokens=1141
+2026-11-09 08:12:00,826 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:01,852 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:01,853 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:12:04,320 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:04,321 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:12:09,513 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:09,515 INFO docmind.evaluation: hybride/q15 recall=True refus=False fidélité=5 pertinence=4 tokens=1181
+2026-11-09 08:12:11,511 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:12,165 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:12,166 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:12:14,694 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:14,694 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:12:19,290 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:19,291 WARNING docmind.evaluation: Groq RateLimitError (tentative 3/5), nouvelle tentative dans 8.0s
+2026-11-09 08:12:29,617 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:29,620 INFO docmind.evaluation: hybride/q16 recall=True refus=False fidélité=5 pertinence=5 tokens=1284
+2026-11-09 08:12:31,098 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:31,099 INFO docmind.evaluation: hybride/q17 recall=None refus=True fidélité=- pertinence=- tokens=1043
+2026-11-09 08:12:32,891 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:32,893 INFO docmind.evaluation: hybride/q18 recall=None refus=True fidélité=- pertinence=- tokens=1119
+2026-11-09 08:12:33,915 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:33,916 INFO docmind.evaluation: hybride/q19 recall=None refus=True fidélité=- pertinence=- tokens=1154
+2026-11-09 08:12:35,245 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:35,246 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:12:37,666 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:37,667 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:12:42,224 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:42,226 INFO docmind.evaluation: hybride/q20 recall=None refus=True fidélité=- pertinence=- tokens=1251
+2026-11-09 08:12:43,316 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:43,317 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:12:45,850 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:45,851 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:12:51,011 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:51,013 INFO docmind.evaluation: hybride/q21 recall=None refus=True fidélité=- pertinence=- tokens=1130
+2026-11-09 08:12:52,115 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:52,116 WARNING docmind.evaluation: Groq RateLimitError (tentative 1/5), nouvelle tentative dans 2.0s
+2026-11-09 08:12:54,240 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-09 08:12:54,241 WARNING docmind.evaluation: Groq RateLimitError (tentative 2/5), nouvelle tentative dans 4.0s
+2026-11-09 08:12:59,620 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:12:59,622 INFO docmind.evaluation: hybride/q22 recall=None refus=True fidélité=- pertinence=- tokens=1307
+2026-11-09 08:12:59,622 INFO docmind.evaluation: Configuration hybride_rerank : indexation du corpus
+2026-11-09 08:13:02,119 INFO docmind.evaluation: Configuration hybride_rerank : 5 documents, 11 chunks
+2026-11-09 08:13:02,194 INFO app.services.reranking: Loading reranker model BAAI/bge-reranker-v2-m3
+2026-11-09 08:13:02,198 INFO sentence_transformers.base.model: No device provided, using cpu
+2026-11-09 08:13:02,466 INFO httpx2: HTTP Request: HEAD https://huggingface.co/BAAI/bge-reranker-v2-m3/resolve/main/modules.json "HTTP/1.1 404 Not Found"
+2026-11-09 08:13:02,469 INFO sentence_transformers.base.model: No modules.json found for BAAI/bge-reranker-v2-m3, initializing a new CrossEncoder model.
+2026-11-09 08:13:02,613 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-11-09 08:13:02,750 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-11-09 08:13:02,899 INFO httpx2: HTTP Request: HEAD https://huggingface.co/BAAI/bge-reranker-v2-m3/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-11-09 08:13:03,040 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-11-09 08:13:03,185 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 110/393 [00:00<00:00, 1084.05it/s]Loading weights:  56%|█████▌    | 219/393 [00:00<00:00, 973.24it/s] Loading weights:  81%|████████  | 318/393 [00:00<00:00, 908.95it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 993.28it/s]
+2026-11-09 08:13:03,899 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-11-09 08:13:04,060 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-09 08:13:04,208 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-09 08:13:06,731 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-11-09 08:13:17,044 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:18,498 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:18,500 INFO docmind.evaluation: hybride_rerank/q01 recall=True refus=False fidélité=5 pertinence=4 tokens=1194
+2026-11-09 08:13:28,193 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:28,539 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:28,541 INFO docmind.evaluation: hybride_rerank/q02 recall=True refus=False fidélité=5 pertinence=5 tokens=1266
+2026-11-09 08:13:38,246 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:39,169 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:39,172 INFO docmind.evaluation: hybride_rerank/q03 recall=True refus=False fidélité=5 pertinence=5 tokens=1323
+2026-11-09 08:13:48,861 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:49,809 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:13:49,810 INFO docmind.evaluation: hybride_rerank/q04 recall=True refus=False fidélité=5 pertinence=5 tokens=1368
+2026-11-09 08:13:58,900 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:00,074 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:00,075 INFO docmind.evaluation: hybride_rerank/q05 recall=True refus=False fidélité=5 pertinence=5 tokens=1115
+2026-11-09 08:14:09,665 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:10,743 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:10,744 INFO docmind.evaluation: hybride_rerank/q06 recall=True refus=False fidélité=5 pertinence=5 tokens=1211
+2026-11-09 08:14:20,652 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:22,043 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:22,045 INFO docmind.evaluation: hybride_rerank/q07 recall=True refus=False fidélité=5 pertinence=5 tokens=1171
+2026-11-09 08:14:31,976 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:33,330 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:33,331 INFO docmind.evaluation: hybride_rerank/q08 recall=True refus=False fidélité=5 pertinence=5 tokens=1353
+2026-11-09 08:14:42,807 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:43,936 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:43,938 INFO docmind.evaluation: hybride_rerank/q09 recall=True refus=False fidélité=5 pertinence=5 tokens=1188
+2026-11-09 08:14:52,717 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:54,250 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:14:54,252 INFO docmind.evaluation: hybride_rerank/q10 recall=True refus=False fidélité=5 pertinence=5 tokens=1071
+2026-11-09 08:15:03,812 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:05,097 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:05,099 INFO docmind.evaluation: hybride_rerank/q11 recall=True refus=False fidélité=5 pertinence=5 tokens=1203
+2026-11-09 08:15:15,355 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:16,716 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:16,717 INFO docmind.evaluation: hybride_rerank/q12 recall=True refus=False fidélité=5 pertinence=5 tokens=1175
+2026-11-09 08:15:26,021 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:27,406 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:27,414 INFO docmind.evaluation: hybride_rerank/q13 recall=True refus=False fidélité=5 pertinence=5 tokens=1156
+2026-11-09 08:15:37,144 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:38,517 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:38,519 INFO docmind.evaluation: hybride_rerank/q14 recall=True refus=False fidélité=5 pertinence=5 tokens=1274
+2026-11-09 08:15:47,972 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:49,346 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:15:49,348 INFO docmind.evaluation: hybride_rerank/q15 recall=True refus=False fidélité=5 pertinence=4 tokens=1181
+2026-11-09 08:16:05,042 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:05,712 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:05,716 INFO docmind.evaluation: hybride_rerank/q16 recall=True refus=False fidélité=5 pertinence=5 tokens=1307
+2026-11-09 08:16:18,507 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:18,509 INFO docmind.evaluation: hybride_rerank/q17 recall=None refus=True fidélité=- pertinence=- tokens=1233
+2026-11-09 08:16:27,969 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:27,972 INFO docmind.evaluation: hybride_rerank/q18 recall=None refus=True fidélité=- pertinence=- tokens=1132
+2026-11-09 08:16:37,383 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:37,385 INFO docmind.evaluation: hybride_rerank/q19 recall=None refus=True fidélité=- pertinence=- tokens=1261
+2026-11-09 08:16:48,501 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:48,507 INFO docmind.evaluation: hybride_rerank/q20 recall=None refus=True fidélité=- pertinence=- tokens=1225
+2026-11-09 08:16:59,905 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:16:59,907 INFO docmind.evaluation: hybride_rerank/q21 recall=None refus=True fidélité=- pertinence=- tokens=1258
+2026-11-09 08:17:11,602 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-09 08:17:11,605 INFO docmind.evaluation: hybride_rerank/q22 recall=None refus=True fidélité=- pertinence=- tokens=1265
+2026-11-09 08:17:11,843 INFO docmind.evaluation: Rapport Markdown : /evaluation/results/eval-20261109-081711.md
+2026-11-09 08:17:11,867 INFO docmind.evaluation: Rapport JSON : /evaluation/results/eval-20261109-081711.json

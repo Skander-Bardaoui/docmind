@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Données locales / volumes Docker
+uploads/
+data/
+pgdata/
+
+# Modèles téléchargés (sentence-transformers, Hugging Face)
+.cache/
+models/
+*.safetensors
+*.bin
+*.pt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
